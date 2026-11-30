@@ -4,23 +4,23 @@
    Réutilise les variables de base.css pour rester dans la DA du site.
    ========================================================================== */
 
-/* ---------- Badges de statut (StatutJeuEnum) ----------
-   Couleurs douces + texte foncé : contraste ≥ 4,5:1 (WCAG AA). */
-.badge--statut-possede   { background-color: var(--color-primary-soft); color: var(--color-primary-hover); }
-.badge--statut-souhaite  { background-color: #fdf2f8; color: #9d174d; }
-.badge--statut-en-cours  { background-color: #fffbeb; color: #92400e; }
-.badge--statut-termine   { background-color: var(--color-success-soft); color: #065f46; }
-.badge--statut-abandonne { background-color: #f3f4f6; color: var(--color-text-muted); }
-.badge--statut-prete     { background-color: #ecfeff; color: #155e75; }
-.badge--statut-vendu     { background-color: var(--color-danger-soft); color: var(--color-danger-hover); }
-.badge--statut-platine   { background-color: var(--color-header); color: var(--color-accent); }
+/* ---------- Badges de statut (StatutJeuEnum) : pilules teintées ----------
+   Texte foncé sur teinte claire de la même couleur : contraste ≥ 4,7:1. */
+.badge--statut-possede   { background-color: var(--color-primary-soft); color: var(--color-link); }
+.badge--statut-souhaite  { background-color: #fce8ef; color: #c4134d; }
+.badge--statut-en-cours  { background-color: #fdf0e6; color: #b64400; }
+.badge--statut-termine   { background-color: var(--color-success-soft); color: var(--color-success); }
+.badge--statut-abandonne { background-color: var(--color-fill-soft); color: #636366; }
+.badge--statut-prete     { background-color: #f1eafb; color: #7a3cc9; }
+.badge--statut-vendu     { background-color: var(--color-danger-soft); color: var(--color-danger); }
+.badge--statut-platine   { background-color: var(--color-text); color: #fff; }
 
-/* ---------- Avatar (image de profil ou initiales) ---------- */
+/* ---------- Avatar (image de profil ou initiales) : rond, dégradé type Contacts ---------- */
 .avatar {
     display: block;
     flex: none;
-    width: 3.5rem;
-    height: 3.5rem;
+    width: 3rem;
+    height: 3rem;
     border-radius: 50%;
     object-fit: cover;
 }
@@ -28,17 +28,17 @@
 .avatar--initiales {
     display: grid;
     place-items: center;
-    background-color: var(--color-primary);
+    background-image: linear-gradient(180deg, #a5abb8, #858994);
     color: #fff;
-    font-weight: 700;
-    letter-spacing: .03em;
+    font-size: 1.0625rem;
+    font-weight: 500;
+    letter-spacing: .01em;
 }
 
 .avatar--lg {
     width: 6rem;
     height: 6rem;
-    font-size: 1.75rem;
-    box-shadow: var(--shadow);
+    font-size: 2.25rem;
 }
 
 /* ---------- En-tête de profil (page d'une collection) ---------- */
@@ -47,7 +47,7 @@
     flex-wrap: wrap;
     align-items: center;
     gap: var(--space-4) var(--space-6);
-    margin-bottom: var(--space-6);
+    margin-bottom: var(--space-8);
 }
 
 .profil h1 {
@@ -55,21 +55,22 @@
 }
 
 .profil__sous-titre {
-    margin: var(--space-1) 0 0;
+    margin: var(--space-2) 0 0;
     color: var(--color-text-muted);
+    font-size: 1.0625rem;
 }
 
 /* Nom affiché sous le pseudo dans la liste */
 .sous-texte {
     display: block;
     color: var(--color-text-muted);
-    font-size: .875rem;
+    font-size: .8125rem;
     font-weight: 400;
 }
 
 /* ---------- Section collection ---------- */
 .section {
-    margin-top: var(--space-8);
+    margin-top: var(--space-16);
 }
 
 .section__header {
@@ -83,6 +84,7 @@
 
 .section__header h2 {
     margin: 0;
+    font-size: 1.75rem;
 }
 
 /* Résumé de la collection : nombre de jeux par statut */
@@ -90,14 +92,14 @@
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-2);
-    margin: 0 0 var(--space-4);
+    margin: 0 0 var(--space-6);
     padding: 0;
     list-style: none;
 }
 
 .stats-statuts .badge {
-    font-size: .875rem;
     padding: var(--space-1) var(--space-3);
+    font-size: .8125rem;
 }
 
 /* ---------- Liste des possesseurs (liste des jeux, TP6 1.4) ---------- */
@@ -112,23 +114,23 @@
 
 .possesseurs a {
     display: inline-block;
-    padding: .125rem var(--space-2);
-    border-radius: 999px;
-    background-color: var(--color-primary-soft);
-    color: var(--color-primary);
+    padding: .0625rem var(--space-2);
+    border-radius: var(--radius-pill);
+    background-color: var(--color-fill-soft);
+    color: var(--color-link);
     font-size: .8125rem;
-    font-weight: 600;
     text-decoration: none;
+    transition: background-color .2s ease, color .2s ease;
 }
 
 .possesseurs a:hover {
     background-color: var(--color-primary);
     color: #fff;
+    text-decoration: none;
 }
 
 .texte-vide {
     color: var(--color-text-muted);
-    font-style: italic;
 }
 
 /* Liste des jeux (9 colonnes depuis le TP6) : espacement horizontal un peu réduit en mode tableau */
@@ -144,5 +146,10 @@
 @media (min-width: 64em) and (max-width: 74.99em) {
     .table--cards .cell-media {
         display: none;
+    }
+
+    .table--serree th,
+    .table--serree td {
+        padding-inline: var(--space-2);
     }
 }
