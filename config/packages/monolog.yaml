@@ -1,0 +1,94 @@
+# Logs de l'application (TP7) — Monolog
+#
+# Deux journaux, chacun avec rotation quotidienne (handler « rotating_file ») :
+#   - var/log/<env>-AAAA-MM-JJ.log          : journal des ACTIONS, une ligne par appel de contrôleur
+#                                             (site et API), canal « action » (cf. App\EventSubscriber\ActionLogSubscriber)
+#   - var/log/symfony-<env>-AAAA-MM-JJ.log  : messages techniques de Symfony (requêtes, Doctrine, sécurité…)
+#
+# Rotation : un nouveau fichier par jour, nommé avec la date ; seuls les 4200 derniers fichiers
+# sont conservés, les plus anciens sont supprimés automatiquement par Monolog.
+monolog:
+    # Heure des entrées de log (PHP est configuré en UTC sur le serveur WAMP)
+    timezone: 'Europe/Paris'
+    channels:
+        - deprecation # Deprecations are logged in the dedicated "deprecation" channel when it exists
+        - action      # Journal des actions de l'application (une ligne par action)
+
+when@dev:
+    monolog:
+        handlers:
+            # Journal des actions : var/log/dev-AAAA-MM-JJ.log
+            actions:
+                type: rotating_file
+                path: '%kernel.logs_dir%/%kernel.environment%.log'
+                level: debug
+                channels: [action]
+                max_files: 4200
+                filename_format: '{filename}-{date}'
+                date_format: 'Y-m-d'
+                formatter: app.log.formatter
+            # Journal technique Symfony : var/log/symfony-dev-AAAA-MM-JJ.log
+            main:
+                type: rotating_file
+                path: '%kernel.logs_dir%/symfony-%kernel.environment%.log'
+                level: debug
+                channels: ['!event', '!action']
+                max_files: 4200
+                filename_format: '{filename}-{date}'
+                date_format: 'Y-m-d'
+            console:
+                type: console
+                process_psr_3_messages: false
+                channels: ['!event', '!doctrine', '!console', '!action']
+
+when@test:
+    monolog:
+        handlers:
+            main:
+                type: fingers_crossed
+                action_level: error
+                handler: nested
+                excluded_http_codes: [404, 405]
+                channels: ['!event']
+            nested:
+                type: stream
+                path: '%kernel.logs_dir%/%kernel.environment%.log'
+                level: debug
+
+when@prod:
+    monolog:
+        handlers:
+            # Journal des actions : var/log/prod-AAAA-MM-JJ.log (fichier plutôt que stderr)
+            actions:
+                type: rotating_file
+                path: '%kernel.logs_dir%/%kernel.environment%.log'
+                level: info
+                channels: [action]
+                max_files: 4200
+                filename_format: '{filename}-{date}'
+                date_format: 'Y-m-d'
+                formatter: app.log.formatter
+            # Messages techniques : enregistrés seulement si une erreur survient (fingers_crossed)
+            main:
+                type: fingers_crossed
+                action_level: error
+                handler: nested
+                excluded_http_codes: [404, 405]
+                channels: ['!deprecation', '!action']
+                buffer_size: 50 # How many messages should be saved? Prevent memory leaks
+            nested:
+                type: rotating_file
+                path: '%kernel.logs_dir%/symfony-%kernel.environment%.log'
+                level: debug
+                max_files: 4200
+                filename_format: '{filename}-{date}'
+                date_format: 'Y-m-d'
+            console:
+                type: console
+                process_psr_3_messages: false
+                channels: ['!event', '!doctrine', '!action']
+            deprecation:
+                type: stream
+                channels: [deprecation]
+                path: php://stderr
+                formatter: monolog.formatter.json
