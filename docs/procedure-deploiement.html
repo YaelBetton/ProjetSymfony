@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Procédure de déploiement — Catalogue Jeux Vidéo</title>
+<style>
+    /* Contraintes du TP8 : une page maximum, Arial 13, marges normales 2,5 cm, PDF */
+    @page { size: A4; margin: 2.5cm; }
+    html, body { margin: 0; }
+    body { font-family: Arial, sans-serif; font-size: 13pt; line-height: 1.22; color: #000; }
+    h1 { font-size: 13pt; margin: 0 0 4pt; text-transform: uppercase; }
+    .sous-titre { margin: 0 0 6pt; }
+    ol { margin: 0; padding-left: 24pt; }   /* place pour les numéros à deux chiffres */
+    li { margin: 0 0 3.5pt; }
+    b { font-weight: bold; }
+</style>
+</head>
+<body>
+<h1>Procédure d'installation / déploiement — Catalogue Jeux Vidéo</h1>
+<p class="sous-titre">Application Symfony 7.4 LTS — dépôt GitHub YaelBetton/ProjetSymfony (branche main).</p>
+<ol>
+    <li><b>Prérequis</b> : PHP 8.2 ou plus (extensions pdo_mysql, intl, mbstring, fileinfo), MySQL 8, Composer 2, Git, Apache avec mod_rewrite et racine web sur le dossier <b>public/</b>.</li>
+    <li><b>Sauvegarde avant MEP</b> (plan de retour arrière) : <b>mysqldump bdd_mon_projet &gt; sauvegarde.sql</b>, copie de public/uploads/, noter le commit actuel (<b>git rev-parse HEAD</b>).</li>
+    <li><b>Code</b> : <b>git clone</b> du dépôt (1<sup>re</sup> installation) ou <b>git pull origin main</b>.</li>
+    <li><b>Configuration</b> : créer <b>.env.local</b> (jamais versionné) avec <b>APP_ENV=prod</b>, <b>APP_DEBUG=0</b>, une <b>APP_SECRET</b> propre au serveur (<b>php -r "echo bin2hex(random_bytes(32));"</b>) et <b>DATABASE_URL</b> pointant sur un compte MySQL dédié (pas root).</li>
+    <li><b>Dépendances</b> : <b>composer install --no-dev --optimize-autoloader</b>, puis <b>composer dump-env prod</b> (variables compilées dans .env.local.php).</li>
+    <li><b>Base de données</b> : <b>php bin/console doctrine:database:create</b> (1<sup>re</sup> installation), puis <b>php bin/console doctrine:migrations:migrate -n</b> (préférable à doctrine:schema:update -f : modifications tracées et réversibles). Pas de fixtures en production.</li>
+    <li><b>Cache</b> : <b>php bin/console cache:clear</b> (environnement prod).</li>
+    <li><b>Droits</b> : var/ et public/uploads/ accessibles en écriture par le serveur web.</li>
+    <li><b>Vérifications</b> : <b>/api/ping</b> répond « pong », <b>/api/healthcheck</b> renvoie « statut : OK » (base et dossiers), une URL inexistante affiche la page 404 personnalisée, pas de barre de debug, journaux dans var/log/prod-AAAA-MM-JJ.log.</li>
+    <li><b>Retour arrière</b> si échec : <b>git checkout &lt;commit noté&gt;</b>, <b>composer install --no-dev</b>, restauration <b>mysql bdd_mon_projet &lt; sauvegarde.sql</b>, <b>cache:clear</b>.</li>
+    <li><b>Après la MEP</b> : surveiller les journaux et /api/healthcheck, sauvegardes régulières (base + uploads), <b>composer audit</b> et mises à jour de sécurité (CVE).</li>
+</ol>
+</body>
+</html>

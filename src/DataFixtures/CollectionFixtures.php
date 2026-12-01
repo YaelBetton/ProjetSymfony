@@ -104,8 +104,9 @@ class CollectionFixtures extends Fixture implements OrderedFixtureInterface, Fix
             $manager->persist($utilisateur);
 
             foreach ($collection as [$titre, $statut, $prixAchat, $dateAchat, $commentaire]) {
+                // Un titre inconnu est une erreur : l'ignorer fausserait les collections attendues par le sujet
                 if (!isset($jeux[$titre])) {
-                    continue; // jeu absent de la BDD : on l'ignore
+                    throw new \RuntimeException(sprintf('CollectionFixtures : le jeu « %s » n\'existe pas en base (vérifier AppFixtures).', $titre));
                 }
 
                 $collect = (new Collect())

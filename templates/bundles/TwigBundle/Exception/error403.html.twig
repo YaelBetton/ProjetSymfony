@@ -1,0 +1,11 @@
+{# Page d'erreur 403 — accès refusé (TP8). Aperçu en développement : /_error/403 #}
+{% extends '@Twig/Exception/error.html.twig' %}
+
+{% block title %}Accès refusé{% endblock %}
+
+{% block error_title %}Accès refusé{% endblock %}
+
+{% block error_message %}
+    Vous n'avez pas l'autorisation d'accéder à cette page.
+    Si vous pensez qu'il s'agit d'une erreur, contactez l'équipe du site.
+{% endblock %}

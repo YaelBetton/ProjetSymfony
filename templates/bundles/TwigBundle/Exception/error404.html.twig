@@ -1,0 +1,16 @@
+{# Page d'erreur 404 — page ou ressource introuvable (TP8). Aperçu en développement : /_error/404 #}
+{% extends '@Twig/Exception/error.html.twig' %}
+
+{% block title %}Page introuvable{% endblock %}
+
+{% block error_title %}Page introuvable{% endblock %}
+
+{% block error_message %}
+    La page que vous recherchez n'existe pas, ou l'élément demandé (jeu, genre, éditeur, utilisateur…) a été supprimé.
+    Vérifiez l'adresse ou utilisez le menu pour retrouver votre chemin.
+{% endblock %}
+
+{% block error_actions %}
+    <a class="btn btn--primary" href="{{ path('index') }}">Revenir à l'accueil</a>
+    <a class="btn btn--secondary" href="{{ path('app_jeu_video_index') }}">Consulter les jeux vidéo</a>
+{% endblock %}

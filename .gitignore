@@ -13,3 +13,8 @@
 !/public/uploads/jeux/.gitkeep
 /public/uploads/utilisateurs/*
 !/public/uploads/utilisateurs/.gitkeep
+
+###> phpunit/phpunit ###
+/phpunit.xml
+/.phpunit.cache/
+###< phpunit/phpunit ###

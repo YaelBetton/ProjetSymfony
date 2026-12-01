@@ -38,6 +38,7 @@ final class ApiController extends AbstractController
 
     public function __construct(
         private readonly EntityManagerInterface $entityManager,
+        private readonly \Psr\Log\LoggerInterface $logger,
     ) {
     }
 
@@ -149,8 +150,15 @@ final class ApiController extends AbstractController
         }
 
         $supprime = ['id' => $genre->getId(), 'nom' => $genre->getNom()];
-        $this->entityManager->remove($genre);
-        $this->entityManager->flush();
+
+        try {
+            $this->entityManager->remove($genre);
+            $this->entityManager->flush();
+        } catch (\Doctrine\DBAL\Exception $e) {
+            $this->logger->error(sprintf('API : échec de la suppression du genre « %s » : %s', $supprime['nom'], $e->getMessage()), ['exception' => $e]);
+
+            return $this->error(Response::HTTP_INTERNAL_SERVER_ERROR, 'La suppression a échoué suite à une erreur de base de données. Veuillez réessayer.');
+        }
 
         return $this->json([
             'message' => sprintf('Le genre « %s » a été supprimé.', $supprime['nom']),

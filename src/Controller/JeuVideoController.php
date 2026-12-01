@@ -6,6 +6,7 @@ use App\Entity\JeuVideo;
 use App\Form\JeuVideoType;
 use App\Repository\JeuVideoRepository;
 use Doctrine\ORM\EntityManagerInterface;
+use Symfony\Bridge\Doctrine\Attribute\MapEntity;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\Form\FormInterface;
@@ -25,6 +26,8 @@ use Symfony\Component\String\Slugger\SluggerInterface;
 #[Route('/jeu_video')]
 final class JeuVideoController extends AbstractController
 {
+    use GestionErreursBddTrait;
+
     /**
      * Sous-dossier de public/ où sont stockées les images des jeux.
      */
@@ -67,8 +70,11 @@ final class JeuVideoController extends AbstractController
                 $jeuVideo->setCreatedAt(new \DateTimeImmutable());
                 $jeuVideo->setUpdatedAt(null);
 
-                $entityManager->persist($jeuVideo);
-                $entityManager->flush();
+                if (!$this->ecrireEnBase($entityManager, fn ($em) => $em->persist($jeuVideo), sprintf('ajout du jeu « %s »', $jeuVideo->getTitre()))) {
+                    $this->removeImage($jeuVideo->getImageUrl()); // pas d'image orpheline si l'ajout a échoué
+
+                    return $this->redirectToRoute('app_jeu_video_new', [], Response::HTTP_SEE_OTHER);
+                }
 
                 $this->addFlash('success', sprintf('Le jeu « %s » a été ajouté.', $jeuVideo->getTitre()));
 
@@ -86,7 +92,7 @@ final class JeuVideoController extends AbstractController
      * READ — Détail d'un jeu vidéo.
      */
     #[Route('/{id}', name: 'app_jeu_video_show', requirements: ['id' => '\d+'], methods: ['GET'])]
-    public function show(JeuVideo $jeuVideo): Response
+    public function show(#[MapEntity(message: 'Jeu vidéo introuvable.')] JeuVideo $jeuVideo): Response
     {
         return $this->render('jeu_video/show.html.twig', [
             'jeu_video' => $jeuVideo,
@@ -98,7 +104,7 @@ final class JeuVideoController extends AbstractController
      * La date de création n'est pas modifiée, la date de modification est mise à jour.
      */
     #[Route('/{id}/edit', name: 'app_jeu_video_edit', requirements: ['id' => '\d+'], methods: ['GET', 'POST'])]
-    public function edit(Request $request, JeuVideo $jeuVideo, EntityManagerInterface $entityManager): Response
+    public function edit(Request $request, #[MapEntity(message: 'Jeu vidéo introuvable.')] JeuVideo $jeuVideo, EntityManagerInterface $entityManager): Response
     {
         $form = $this->createForm(JeuVideoType::class, $jeuVideo);
         $form->handleRequest($request);
@@ -106,7 +112,10 @@ final class JeuVideoController extends AbstractController
         if ($form->isSubmitted() && $form->isValid()) {
             if ($this->handleImageUpload($form, $jeuVideo)) {
                 $jeuVideo->setUpdatedAt(new \DateTimeImmutable());
-                $entityManager->flush();
+
+                if (!$this->ecrireEnBase($entityManager, fn () => null, sprintf('modification du jeu n°%d', $jeuVideo->getId()))) {
+                    return $this->redirectToRoute('app_jeu_video_edit', ['id' => $jeuVideo->getId()], Response::HTTP_SEE_OTHER);
+                }
 
                 $this->addFlash('success', sprintf('Le jeu « %s » a été modifié.', $jeuVideo->getTitre()));
 
@@ -124,17 +133,24 @@ final class JeuVideoController extends AbstractController
      * DELETE — Suppression d'un jeu vidéo (et de son image).
      */
     #[Route('/{id}', name: 'app_jeu_video_delete', requirements: ['id' => '\d+'], methods: ['POST'])]
-    public function delete(Request $request, JeuVideo $jeuVideo, EntityManagerInterface $entityManager): Response
+    public function delete(Request $request, #[MapEntity(message: 'Jeu vidéo introuvable.')] JeuVideo $jeuVideo, EntityManagerInterface $entityManager): Response
     {
-        if ($this->isCsrfTokenValid('delete'.$jeuVideo->getId(), $request->getPayload()->getString('_token'))) {
-            $titre = $jeuVideo->getTitre();
-            $this->removeImage($jeuVideo->getImageUrl());
+        if (!$this->isCsrfTokenValid('delete'.$jeuVideo->getId(), $request->getPayload()->getString('_token'))) {
+            $this->addFlash('error', 'La suppression a échoué (jeton de sécurité invalide). Veuillez réessayer.');
 
-            $entityManager->remove($jeuVideo);
-            $entityManager->flush();
-
-            $this->addFlash('success', sprintf('Le jeu « %s » a été supprimé.', $titre));
+            return $this->redirectToRoute('app_jeu_video_show', ['id' => $jeuVideo->getId()], Response::HTTP_SEE_OTHER);
         }
+
+        $titre = $jeuVideo->getTitre();
+        $image = $jeuVideo->getImageUrl();
+
+        if (!$this->ecrireEnBase($entityManager, fn ($em) => $em->remove($jeuVideo), sprintf('suppression du jeu « %s »', $titre))) {
+            return $this->redirectToRoute('app_jeu_video_show', ['id' => $jeuVideo->getId()], Response::HTTP_SEE_OTHER);
+        }
+
+        // L'image n'est effacée qu'une fois la suppression en base réussie
+        $this->removeImage($image);
+        $this->addFlash('success', sprintf('Le jeu « %s » a été supprimé.', $titre));
 
         return $this->redirectToRoute('app_jeu_video_index', [], Response::HTTP_SEE_OTHER);
     }

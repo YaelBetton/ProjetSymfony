@@ -6,6 +6,7 @@ use App\Entity\Collect;
 use App\Entity\Utilisateur;
 use App\Form\CollectType;
 use Doctrine\ORM\EntityManagerInterface;
+use Symfony\Bridge\Doctrine\Attribute\MapEntity;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -20,11 +21,13 @@ use Symfony\Component\Routing\Attribute\Route;
 #[Route('/collection')]
 final class CollectController extends AbstractController
 {
+    use GestionErreursBddTrait;
+
     /**
      * CREATE — Ajout d'un jeu dans la collection de l'utilisateur {utilisateur}.
      */
     #[Route('/new/{utilisateur}', name: 'app_collect_new', requirements: ['utilisateur' => '\d+'], methods: ['GET', 'POST'])]
-    public function new(Request $request, Utilisateur $utilisateur, EntityManagerInterface $entityManager): Response
+    public function new(Request $request, #[MapEntity(message: 'Utilisateur introuvable.')] Utilisateur $utilisateur, EntityManagerInterface $entityManager): Response
     {
         $collect = new Collect();
         $collect->setUtilisateur($utilisateur);
@@ -38,8 +41,9 @@ final class CollectController extends AbstractController
             $collect->setUpdatedAt(null);
             $collect->setDateModifStatut($now);
 
-            $entityManager->persist($collect);
-            $entityManager->flush();
+            if (!$this->ecrireEnBase($entityManager, fn ($em) => $em->persist($collect), sprintf('ajout d\'un jeu à la collection de « %s »', $utilisateur->getPseudonyme()))) {
+                return $this->redirectToRoute('app_collect_new', ['utilisateur' => $utilisateur->getId()], Response::HTTP_SEE_OTHER);
+            }
 
             $this->addFlash('success', sprintf(
                 'Le jeu « %s » a été ajouté à la collection de %s.',
@@ -61,7 +65,7 @@ final class CollectController extends AbstractController
      * READ — Détail d'un jeu de la collection d'un utilisateur.
      */
     #[Route('/{id}', name: 'app_collect_show', requirements: ['id' => '\d+'], methods: ['GET'])]
-    public function show(Collect $collect): Response
+    public function show(#[MapEntity(message: 'Jeu de collection introuvable.')] Collect $collect): Response
     {
         return $this->render('collect/show.html.twig', [
             'collect' => $collect,
@@ -74,7 +78,7 @@ final class CollectController extends AbstractController
      * la date de changement de statut n'est mise à jour que si le statut change (cf. Collect::setStatut()).
      */
     #[Route('/{id}/edit', name: 'app_collect_edit', requirements: ['id' => '\d+'], methods: ['GET', 'POST'])]
-    public function edit(Request $request, Collect $collect, EntityManagerInterface $entityManager): Response
+    public function edit(Request $request, #[MapEntity(message: 'Jeu de collection introuvable.')] Collect $collect, EntityManagerInterface $entityManager): Response
     {
         $form = $this->createForm(CollectType::class, $collect, [
             'utilisateur' => $collect->getUtilisateur(),
@@ -84,7 +88,10 @@ final class CollectController extends AbstractController
 
         if ($form->isSubmitted() && $form->isValid()) {
             $collect->setUpdatedAt(new \DateTimeImmutable());
-            $entityManager->flush();
+
+            if (!$this->ecrireEnBase($entityManager, fn () => null, sprintf('modification du jeu de collection n°%d', $collect->getId()))) {
+                return $this->redirectToRoute('app_collect_edit', ['id' => $collect->getId()], Response::HTTP_SEE_OTHER);
+            }
 
             $this->addFlash('success', sprintf(
                 'Le jeu « %s » de la collection de %s a été modifié.',
@@ -105,7 +112,7 @@ final class CollectController extends AbstractController
      * DELETE — Retrait d'un jeu de la collection (le jeu lui-même n'est pas supprimé).
      */
     #[Route('/{id}', name: 'app_collect_delete', requirements: ['id' => '\d+'], methods: ['POST'])]
-    public function delete(Request $request, Collect $collect, EntityManagerInterface $entityManager): Response
+    public function delete(Request $request, #[MapEntity(message: 'Jeu de collection introuvable.')] Collect $collect, EntityManagerInterface $entityManager): Response
     {
         $utilisateur = $collect->getUtilisateur();
 
@@ -116,9 +123,14 @@ final class CollectController extends AbstractController
         }
 
         $titre = $collect->getJeuVideo()?->getTitre();
-        $utilisateur?->removeCollect($collect);
-        $entityManager->remove($collect);
-        $entityManager->flush();
+        $collectId = $collect->getId();
+
+        if (!$this->ecrireEnBase($entityManager, function ($em) use ($utilisateur, $collect) {
+            $utilisateur?->removeCollect($collect);
+            $em->remove($collect);
+        }, sprintf('retrait du jeu de collection n°%d', $collectId))) {
+            return $this->redirectToRoute('app_collect_show', ['id' => $collectId], Response::HTTP_SEE_OTHER);
+        }
 
         $this->addFlash('success', sprintf(
             'Le jeu « %s » a été retiré de la collection de %s.',
