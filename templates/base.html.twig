@@ -6,8 +6,20 @@
         <meta name="description" content="Catalogue de jeux vidéo : jeux, genres et éditeurs.">
         <title>{% block title %}Accueil{% endblock %} | Catalogue Jeux Vidéo</title>
         <link rel="icon" href="{{ asset('images/logo.svg') }}" type="image/svg+xml">
-        {# Ajoute la classe « js » au plus tôt : le menu mobile n'est replié que si JavaScript est actif #}
-        <script>document.documentElement.classList.add('js');</script>
+        {# Au plus tôt (avant l'affichage) :
+           - classe « js » : le menu mobile n'est replié que si JavaScript est actif ;
+           - thème : choix enregistré, sinon réglage du système (sombre par défaut). #}
+        <script>
+            (function () {
+                var root = document.documentElement, theme = null;
+                root.classList.add('js');
+                try { theme = localStorage.getItem('theme'); } catch (e) {}
+                if (theme !== 'light' && theme !== 'dark') {
+                    theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+                }
+                root.setAttribute('data-theme', theme);
+            })();
+        </script>
         {% block stylesheets %}
             <link rel="stylesheet" href="{{ asset('css/base.css') }}">
             <link rel="stylesheet" href="{{ asset('css/layout.css') }}">
@@ -49,6 +61,12 @@
                         'ancestorClass': 'is-current-ancestor',
                     }) }}
                 </nav>
+
+                {# Bascule thème sombre / clair (libellé mis à jour par app.js) #}
+                <button class="theme-toggle" type="button" aria-pressed="false">
+                    <span class="theme-toggle__icon" aria-hidden="true"></span>
+                    <span class="visually-hidden theme-toggle__label">Activer le thème clair</span>
+                </button>
             </div>
         </header>
 

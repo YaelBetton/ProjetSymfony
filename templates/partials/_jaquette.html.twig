@@ -1,0 +1,11 @@
+{# Jaquette d'un jeu : l'image envoyée si elle existe, sinon une jaquette générée en CSS
+   (dégradé selon le genre + initiales du titre). Pas de fichier image nécessaire.
+   Paramètres : jeu (JeuVideo), classe (ex. 'thumb' pour les listes, 'detail__image' pour les fiches). #}
+{% if jeu.imageUrl %}
+    <img class="{{ classe }}" src="{{ asset(jeu.imageUrl) }}" alt="Jaquette de {{ jeu.titre }}">
+{% else %}
+    {# Initiales : premières lettres des deux premiers mots significatifs (ex. « Elden Ring » -> ER) #}
+    {% set mots = jeu.titre|split(' ')|filter(m => m|length > 2 or m matches '/^\\d+$/') %}
+    {% set initiales = (mots is empty ? [jeu.titre] : mots)|slice(0, 2)|map(m => m|first)|join %}
+    <span class="{{ classe }} jaquette jaquette--teinte-{{ (jeu.genre ? jeu.genre.id : 0) % 8 }}" role="img" aria-label="Pas de jaquette pour {{ jeu.titre }}">{{ initiales }}</span>
+{% endif %}

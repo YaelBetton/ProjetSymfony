@@ -34,11 +34,7 @@
             {% for jeu_video in jeu_videos %}
                 <tr>
                     <td class="cell-media">
-                        {% if jeu_video.imageUrl %}
-                            <img class="thumb" src="{{ asset(jeu_video.imageUrl) }}" alt="Jaquette de {{ jeu_video.titre }}">
-                        {% else %}
-                            <span class="thumb thumb--empty">Aucune image</span>
-                        {% endif %}
+                        {{ include('partials/_jaquette.html.twig', {jeu: jeu_video, classe: 'thumb'}) }}
                     </td>
                     <td class="cell-title"><strong>{{ jeu_video.titre }}</strong></td>
                     <td data-label="Genre">{{ jeu_video.genre ? jeu_video.genre.nom : '' }}</td>

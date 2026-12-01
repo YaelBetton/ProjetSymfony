@@ -95,11 +95,7 @@
                     {% set jeu = collect.jeuVideo %}
                     <tr>
                         <td class="cell-media">
-                            {% if jeu.imageUrl %}
-                                <img class="thumb" src="{{ asset(jeu.imageUrl) }}" alt="Jaquette de {{ jeu.titre }}">
-                            {% else %}
-                                <span class="thumb thumb--empty">Aucune image</span>
-                            {% endif %}
+                            {{ include('partials/_jaquette.html.twig', {jeu: jeu, classe: 'thumb'}) }}
                         </td>
                         <td class="cell-title"><a href="{{ path('app_jeu_video_show', {'id': jeu.id}) }}"><strong>{{ jeu.titre }}</strong></a></td>
                         <td data-label="Statut">{{ include('collect/_statut.html.twig', {statut: collect.statut}) }}</td>

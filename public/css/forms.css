@@ -6,8 +6,10 @@
 .form {
     max-width: 48rem;
     padding: var(--space-8);
-    background: var(--color-surface);
+    border: 1px solid var(--color-line);
     border-radius: var(--radius-lg);
+    background: var(--color-surface);
+    box-shadow: var(--shadow);
 }
 
 @media (max-width: 35.99em) {
@@ -64,9 +66,9 @@
     width: 100%;
     min-height: 3rem;
     padding: var(--space-2) var(--space-4);
-    border: 1px solid var(--color-field-border);   /* contraste de bordure 3,6:1 */
+    border: 1px solid var(--color-field-border);   /* contraste de bordure ≥ 3:1 dans les deux thèmes */
     border-radius: var(--radius);
-    background-color: var(--color-surface);
+    background-color: var(--color-field-bg);
     color: var(--color-text);
     font: inherit;
     font-size: 1rem;
@@ -87,7 +89,7 @@
 .form select {
     appearance: none;
     padding-right: var(--space-12);
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5l5-5' fill='none' stroke='%236e6e73' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5l5-5' fill='none' stroke='%239ca3af' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
     background-position: right var(--space-4) center;
     background-size: .75rem;
@@ -124,7 +126,7 @@
 .form textarea:focus-visible {
     outline: 2px solid transparent;
     border-color: var(--color-primary);
-    box-shadow: 0 0 0 4px rgba(0, 113, 227, .3);
+    box-shadow: 0 0 0 4px var(--color-primary-soft);
 }
 
 /* Case à cocher : case puis libellé, sur une ligne */
@@ -198,13 +200,13 @@
 .form .has-error textarea,
 .form .has-error .input-group__suffix {
     border-color: var(--color-danger);
-    background-color: #fffafa;
+    background-color: var(--color-danger-soft);
 }
 
 .form .has-error input:focus-visible,
 .form .has-error select:focus-visible,
 .form .has-error textarea:focus-visible {
-    box-shadow: 0 0 0 4px rgba(215, 0, 21, .2);
+    box-shadow: 0 0 0 4px var(--color-danger-soft);
 }
 
 /* Image actuelle d'un jeu (formulaire de modification) */
@@ -251,7 +253,7 @@
     height: 1.5rem;
     border-radius: 50%;
     background-color: var(--color-danger);
-    color: #fff;
+    color: var(--color-bg);
     font-size: .8125rem;
     font-weight: 700;
 }

@@ -1,21 +1,27 @@
 /* ==========================================================================
    collection.css — Écrans du TP6 (utilisateurs et collections de jeux vidéo)
    Chargé uniquement par les pages qui en ont besoin ({% block stylesheets %}).
-   Réutilise les variables de base.css pour rester dans la DA du site.
+   Réutilise les variables de base.css (thèmes sombre / clair).
    ========================================================================== */
 
 /* ---------- Badges de statut (StatutJeuEnum) : pilules teintées ----------
-   Texte foncé sur teinte claire de la même couleur : contraste ≥ 4,7:1. */
-.badge--statut-possede   { background-color: var(--color-primary-soft); color: var(--color-link); }
-.badge--statut-souhaite  { background-color: #fce8ef; color: #c4134d; }
-.badge--statut-en-cours  { background-color: #fdf0e6; color: #b64400; }
+   Thème sombre : texte clair de la teinte sur fond translucide (≥ 7:1).
+   Thème clair  : texte foncé de la teinte sur fond pâle (≥ 4,7:1). */
+.badge--statut-possede   { background-color: rgba(96, 165, 250, .16);  color: #93c5fd; }
+.badge--statut-souhaite  { background-color: rgba(244, 114, 182, .16); color: #f9a8d4; }
+.badge--statut-en-cours  { background-color: rgba(251, 146, 60, .16);  color: #fdba74; }
 .badge--statut-termine   { background-color: var(--color-success-soft); color: var(--color-success); }
-.badge--statut-abandonne { background-color: var(--color-fill-soft); color: #636366; }
-.badge--statut-prete     { background-color: #f1eafb; color: #7a3cc9; }
-.badge--statut-vendu     { background-color: var(--color-danger-soft); color: var(--color-danger); }
-.badge--statut-platine   { background-color: var(--color-text); color: #fff; }
+.badge--statut-abandonne { background-color: var(--color-fill);         color: var(--color-text-muted); }
+.badge--statut-prete     { background-color: rgba(167, 139, 250, .18); color: #c4b5fd; }
+.badge--statut-vendu     { background-color: var(--color-danger-soft);  color: var(--color-danger); }
+.badge--statut-platine   { background: var(--gradient-primary);        color: #fff; }
 
-/* ---------- Avatar (image de profil ou initiales) : rond, dégradé type Contacts ---------- */
+:root[data-theme="light"] .badge--statut-possede  { background-color: #dbeafe; color: #1d4ed8; }
+:root[data-theme="light"] .badge--statut-souhaite { background-color: #fce7f3; color: #be185d; }
+:root[data-theme="light"] .badge--statut-en-cours { background-color: #ffedd5; color: #9a3412; }
+:root[data-theme="light"] .badge--statut-prete    { background-color: #ede9fe; color: #6d28d9; }
+
+/* ---------- Avatar (image de profil ou initiales) ---------- */
 .avatar {
     display: block;
     flex: none;
@@ -23,15 +29,17 @@
     height: 3rem;
     border-radius: 50%;
     object-fit: cover;
+    box-shadow: 0 0 0 2px var(--color-surface), 0 0 0 3px var(--color-line-strong);
 }
 
 .avatar--initiales {
     display: grid;
     place-items: center;
-    background-image: linear-gradient(180deg, #a5abb8, #858994);
+    background: var(--gradient-primary);
     color: #fff;
+    font-family: var(--font-display);
     font-size: 1.0625rem;
-    font-weight: 500;
+    font-weight: 700;
     letter-spacing: .01em;
 }
 
@@ -39,6 +47,7 @@
     width: 6rem;
     height: 6rem;
     font-size: 2.25rem;
+    box-shadow: 0 0 0 3px var(--color-surface), 0 0 0 4px var(--color-line-strong), 0 12px 40px var(--color-glow);
 }
 
 /* ---------- En-tête de profil (page d'une collection) ---------- */
@@ -115,16 +124,18 @@
 .possesseurs a {
     display: inline-block;
     padding: .0625rem var(--space-2);
+    border: 1px solid var(--color-line);
     border-radius: var(--radius-pill);
     background-color: var(--color-fill-soft);
     color: var(--color-link);
     font-size: .8125rem;
     text-decoration: none;
-    transition: background-color .2s ease, color .2s ease;
+    transition: background-color .2s ease, color .2s ease, border-color .2s ease;
 }
 
 .possesseurs a:hover {
-    background-color: var(--color-primary);
+    border-color: transparent;
+    background: var(--gradient-primary);
     color: #fff;
     text-decoration: none;
 }

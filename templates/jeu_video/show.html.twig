@@ -8,9 +8,7 @@
     </div>
 
     <div class="detail">
-        {% if jeu_video.imageUrl %}
-            <img class="detail__image" src="{{ asset(jeu_video.imageUrl) }}" alt="Jaquette de {{ jeu_video.titre }}">
-        {% endif %}
+        {{ include('partials/_jaquette.html.twig', {jeu: jeu_video, classe: 'detail__image'}) }}
 
         <table class="table table--detail">
             <caption class="visually-hidden">Détail du jeu {{ jeu_video.titre }}</caption>

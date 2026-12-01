@@ -3,9 +3,14 @@
 {% block title %}Accueil{% endblock %}
 
 {% block body %}
-    <section class="hero">
-        <h1>Bienvenue sur le Catalogue Jeux Vidéo</h1>
-        <p>Consultez et gérez les jeux vidéo, leurs genres et leurs éditeurs.</p>
+    <section class="hero" aria-labelledby="hero-titre">
+        <p class="hero__eyebrow">{{ nb_jeux }} jeux · {{ nb_genres }} genres · {{ nb_editeurs }} éditeurs</p>
+        <h1 id="hero-titre">Votre catalogue de <span class="hero__accent">jeux vidéo</span></h1>
+        <p>Consultez et gérez les jeux vidéo, leurs genres, leurs éditeurs et les collections des joueurs.</p>
+        <div class="actions">
+            <a class="btn btn--primary" href="{{ path('app_jeu_video_index') }}">Consulter les jeux</a>
+            <a class="btn btn--secondary" href="{{ path('app_utilisateur_index') }}">Consulter les collections</a>
+        </div>
     </section>
 
     <ul class="card-grid">

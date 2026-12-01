@@ -1,6 +1,6 @@
 /* ==========================================================================
-   layout.css — Structure générale : conteneur, header, menu, fil d'Ariane,
-   contenu principal, footer
+   layout.css — Structure générale : conteneur, header, menu, bouton de thème,
+   fil d'Ariane, contenu principal, footer
    ========================================================================== */
 
 .container {
@@ -18,10 +18,10 @@
     z-index: 100;
     padding: var(--space-2) var(--space-4);
     border-radius: var(--radius-pill);
-    background: var(--color-primary);
+    background: var(--gradient-primary);
     color: #fff;
     font-size: .875rem;
-    font-weight: 500;
+    font-weight: 600;
     transform: translateY(-200%);
 }
 
@@ -33,47 +33,49 @@
     color: #fff;
 }
 
-/* ---------- Header : barre translucide, collée en haut de l'écran ---------- */
+/* ---------- Header : verre dépoli, collé en haut de l'écran ---------- */
 .site-header {
     position: sticky;
     top: 0;
     z-index: 50;
-    background-color: rgba(251, 251, 253, .8);
-    -webkit-backdrop-filter: saturate(180%) blur(20px);
-    backdrop-filter: saturate(180%) blur(20px);
-    border-bottom: 1px solid rgba(0, 0, 0, .08);
+    background-color: var(--color-header-bg);
+    -webkit-backdrop-filter: saturate(160%) blur(18px);
+    backdrop-filter: saturate(160%) blur(18px);
+    border-bottom: 1px solid var(--color-line);
 }
 
 .site-header__inner {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    justify-content: space-between;
-    gap: var(--space-2) var(--space-6);
-    min-height: 3.25rem;
-    padding-block: var(--space-1);
+    gap: var(--space-2) var(--space-4);
+    min-height: 4rem;
+    padding-block: var(--space-2);
 }
 
 .brand {
     display: inline-flex;
     align-items: center;
-    gap: var(--space-2);
+    gap: var(--space-3);
+    margin-right: auto;
     color: var(--color-text);
-    font-size: 1.0625rem;
-    font-weight: 600;
-    letter-spacing: -.022em;
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+    font-weight: 700;
+    letter-spacing: -.02em;
     text-decoration: none;
 }
 
 .brand img {
-    width: 1.75rem;
-    height: 1.75rem;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 10px;
+    box-shadow: 0 0 0 1px var(--color-line-strong), 0 6px 20px var(--color-glow);
 }
 
 .brand:hover {
     color: var(--color-text);
     text-decoration: none;
-    opacity: .8;
 }
 
 /* ---------- Menu principal (rendu par KnpMenu) ---------- */
@@ -82,16 +84,20 @@
     flex-wrap: wrap;
     gap: var(--space-1);
     margin: 0;
-    padding: 0;
+    padding: var(--space-1);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-pill);
+    background-color: var(--color-fill-soft);
     list-style: none;
 }
 
 .main-nav a {
     display: block;
-    padding: var(--space-1) var(--space-3);
+    padding: var(--space-1) var(--space-4);
     border-radius: var(--radius-pill);
-    color: rgba(0, 0, 0, .8);
-    font-size: .8125rem;
+    color: var(--color-text-muted);
+    font-size: .875rem;
+    font-weight: 500;
     line-height: 1.75rem;
     text-decoration: none;
     transition: background-color .2s ease, color .2s ease;
@@ -99,40 +105,86 @@
 
 @media (hover: hover) and (pointer: fine) {
     .main-nav a:hover {
-        background-color: rgba(0, 0, 0, .05);
+        background-color: var(--color-fill);
         color: var(--color-text);
         text-decoration: none;
     }
 }
 
-/* Item courant (ou section contenant la page courante) : pastille sombre */
+/* Item courant (ou section contenant la page courante) : pilule en dégradé */
 .main-nav .is-current > a,
 .main-nav .is-current-ancestor > a,
 .main-nav .is-current > a:hover,
 .main-nav .is-current-ancestor > a:hover {
-    background-color: var(--color-text);
+    background: var(--gradient-primary);
     color: #fff;
+    font-weight: 600;
+    box-shadow: 0 4px 16px var(--color-glow);
+}
+
+/* ---------- Boutons ronds du header : thème et menu ---------- */
+.theme-toggle,
+.menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-pill);
+    background-color: var(--color-fill-soft);
+    color: var(--color-text);
+    font: inherit;
+    font-size: .875rem;
     font-weight: 500;
+    cursor: pointer;
+    transition: background-color .2s ease, border-color .2s ease;
+}
+
+.theme-toggle:hover,
+.menu-toggle:hover {
+    background-color: var(--color-fill);
+    border-color: var(--color-line-strong);
+}
+
+/* Le bouton de thème n'est utile qu'avec JavaScript.
+   Ordre visuel = ordre du HTML (logo, Menu, navigation, thème) pour une tabulation cohérente. */
+.theme-toggle {
+    display: none;
+    order: 4;
+}
+
+.js .theme-toggle {
+    display: inline-flex;
+}
+
+/* Icône : soleil en thème sombre (pour passer au clair), lune en thème clair */
+.theme-toggle__icon {
+    position: relative;
+    width: 1.125rem;
+    height: 1.125rem;
+    border-radius: 50%;
+    background-color: currentColor;
+    box-shadow:
+        0 -.75rem 0 -.4rem currentColor,
+        0 .75rem 0 -.4rem currentColor,
+        .75rem 0 0 -.4rem currentColor,
+        -.75rem 0 0 -.4rem currentColor;
+    transform: scale(.7);
+    transition: transform .3s var(--ease-out), box-shadow .3s ease;
+}
+
+:root[data-theme="light"] .theme-toggle__icon {
+    box-shadow: inset -.35rem -.2rem 0 0 var(--color-fill-soft);
+    transform: scale(.85);
 }
 
 /* Bouton « Menu » (petits écrans uniquement) */
 .menu-toggle {
     display: none;
-    align-items: center;
-    gap: var(--space-2);
-    min-height: 2.75rem;
-    padding: var(--space-2) var(--space-3);
-    border: 0;
-    border-radius: var(--radius-pill);
-    background: transparent;
-    color: var(--color-text);
-    font: inherit;
-    font-size: .875rem;
-    cursor: pointer;
-}
-
-.menu-toggle:hover {
-    background-color: rgba(0, 0, 0, .05);
+    order: 3;
 }
 
 .menu-toggle__bar,
@@ -140,7 +192,7 @@
 .menu-toggle__bar::after {
     display: block;
     width: 1.125rem;
-    height: 1.5px;
+    height: 2px;
     border-radius: 1px;
     background-color: currentColor;
     transition: transform .25s var(--ease-out), background-color .2s ease;
@@ -158,11 +210,11 @@
 }
 
 .menu-toggle__bar::before {
-    top: -4px;
+    top: -5px;
 }
 
 .menu-toggle__bar::after {
-    top: 4px;
+    top: 5px;
 }
 
 /* Menu ouvert : les deux traits forment une croix */
@@ -171,16 +223,36 @@
 }
 
 .menu-toggle[aria-expanded="true"] .menu-toggle__bar::before {
-    transform: translateY(4px) rotate(45deg);
+    transform: translateY(5px) rotate(45deg);
 }
 
 .menu-toggle[aria-expanded="true"] .menu-toggle__bar::after {
-    transform: translateY(-4px) rotate(-45deg);
+    transform: translateY(-5px) rotate(-45deg);
+}
+
+.main-nav {
+    order: 2;
 }
 
 @media (max-width: 47.99em) {
     .container {
         padding-inline: var(--space-4);
+    }
+
+    /* Logo, bouton Menu et bouton de thème sur une seule ligne */
+    .site-header__inner {
+        column-gap: var(--space-2);
+    }
+
+    .brand {
+        flex: 1 1 0;
+        min-width: 0;
+    }
+
+    .brand span {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
     }
 
     /* Le menu n'est replié que si JavaScript est disponible (classe « js » sur <html>) */
@@ -189,6 +261,7 @@
     }
 
     .main-nav {
+        order: 5;
         width: 100%;
     }
 
@@ -202,26 +275,30 @@
 
     .main-nav ul {
         flex-direction: column;
-        gap: 0;
-        padding: var(--space-2) 0 var(--space-4);
-    }
-
-    .main-nav li + li {
-        border-top: 1px solid rgba(0, 0, 0, .08);
+        gap: var(--space-1);
+        margin-bottom: var(--space-3);
+        padding: var(--space-2);
+        border-radius: var(--radius-lg);
     }
 
     .main-nav a {
-        padding: var(--space-3) var(--space-2);
-        border-radius: 0;
+        padding: var(--space-3) var(--space-4);
+        border-radius: var(--radius);
         font-size: 1.0625rem;
         font-weight: 600;
         color: var(--color-text);
     }
+}
 
-    .main-nav .is-current > a,
-    .main-nav .is-current-ancestor > a {
-        background: none;
-        color: var(--color-link);
+/* Très petits écrans : le bouton Menu n'affiche que son icône (le mot reste lu par les lecteurs d'écran) */
+@media (max-width: 25.99em) {
+    .menu-toggle__label {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
     }
 }
 
@@ -282,6 +359,7 @@
     max-width: 100%;
     line-height: 1.5rem;
     color: var(--color-text);
+    font-weight: 500;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -312,10 +390,10 @@
 
 /* ---------- Footer ---------- */
 .site-footer {
-    background-color: var(--color-bg);
     border-top: 1px solid var(--color-line);
+    background-color: var(--color-surface);
     color: var(--color-text-muted);
-    font-size: .75rem;
+    font-size: .8125rem;
     line-height: 1.4;
 }
 
@@ -324,7 +402,7 @@
     flex-wrap: wrap;
     justify-content: space-between;
     gap: var(--space-2) var(--space-6);
-    padding-block: var(--space-6);
+    padding-block: var(--space-8);
 }
 
 .site-footer p {

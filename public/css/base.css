@@ -1,45 +1,60 @@
 /* ==========================================================================
-   base.css — Variables (design tokens), remise à zéro légère, typographie
-   Direction artistique inspirée d'Apple : fond gris très clair, tuiles
-   blanches aux grands arrondis, typographie serrée, bleu système en accent.
+   base.css — Variables (design tokens), thèmes sombre / clair, typographie
+   Direction artistique « plateforme de jeux » : fond profond, surfaces
+   bordées de lumière, accent en dégradé violet → cyan.
+   Thème sombre par défaut ; thème clair via :root[data-theme="light"]
+   (choisi par le script en tête de base.html.twig : préférence enregistrée,
+   sinon réglage du système).
    ========================================================================== */
 
-/* Police : SF Pro sur les appareils Apple (police système), Inter ailleurs */
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+/* Polices : Space Grotesk (titres), Inter (texte) */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap");
 
+/* ---------- Thème sombre (par défaut) — contrastes WCAG AA vérifiés ---------- */
 :root {
-    color-scheme: light;
+    color-scheme: dark;
 
-    /* Couleurs (contrastes vérifiés WCAG AA) */
-    --color-bg: #f5f5f7;             /* fond de page                              */
-    --color-surface: #ffffff;        /* tuiles, tableaux, formulaires             */
-    --color-fill: #e8e8ed;           /* boutons secondaires, survols              */
-    --color-fill-soft: #f5f5f7;
-    --color-line: #d2d2d7;           /* filets décoratifs                         */
-    --color-text: #1d1d1f;           /* 16,8:1 sur blanc                          */
-    --color-text-muted: #6e6e73;     /* 5,1:1 sur blanc, 4,7:1 sur le fond        */
+    --color-bg: #0b0d14;
+    --color-surface: #141724;        /* tuiles, tableaux, formulaires           */
+    --color-surface-raised: #1b1f30; /* survols, en-têtes de tableau            */
+    --color-fill: #242a40;           /* boutons secondaires, champs désactivés  */
+    --color-fill-soft: #1b1f30;
+    --color-line: rgba(255, 255, 255, .08);
+    --color-line-strong: rgba(255, 255, 255, .18);
+    --color-text: #eef0f8;           /* 15,9:1 sur la surface                   */
+    --color-text-muted: #a3a9c2;     /* 7,6:1 sur la surface                    */
+    --color-header-bg: rgba(11, 13, 20, .72);
 
-    --color-primary: #0071e3;        /* bleu Apple : 4,7:1 sous du texte blanc    */
-    --color-primary-hover: #0068d1;  /* plus foncé au survol (5,4:1)              */
-    --color-link: #0066cc;           /* liens : 5,6:1 sur blanc                   */
-    --color-primary-soft: #e8f1fc;
+    --color-primary: #7c3aed;        /* bouton principal (texte blanc : 5,7:1)  */
+    --color-primary-2: #4f46e5;      /* fin du dégradé (texte blanc : 6,3:1)    */
+    --color-link: #b8a3ff;           /* liens : 8,3:1 sur la surface            */
+    --color-primary-soft: rgba(124, 58, 237, .18);
+    --color-accent: #22d3ee;         /* cyan, accents décoratifs                */
+    --color-glow: rgba(124, 58, 237, .35);
 
-    --color-success: #00701f;
-    --color-success-soft: #e6f4ea;
-    --color-danger: #d70015;         /* 5,4:1 sur blanc et sous du texte blanc    */
-    --color-danger-hover: #b80012;
-    --color-danger-soft: #fdecee;
-    --color-field-border: #86868b;   /* bord des champs : 3,6:1 sur blanc         */
-    --color-focus: var(--color-primary);
+    --color-success: #4ade80;
+    --color-success-soft: rgba(74, 222, 128, .14);
+    --color-danger: #fda4a4;         /* texte d'erreur : 9,3:1 sur la surface   */
+    --color-danger-solid: #dc2626;   /* bouton « Supprimer » (texte blanc 4,8:1) */
+    --color-danger-solid-hover: #b91c1c;
+    --color-danger-soft: rgba(248, 113, 113, .14);
+    --color-field-bg: #0f121d;
+    --color-field-border: #5b6283;   /* bord des champs : 3,2:1 sur leur fond   */
+    --color-focus: #22d3ee;
 
     /* Alias conservés pour les anciens noms */
     --color-border: var(--color-line);
 
+    /* Fond décoratif : halos de couleur discrets */
+    --page-glow:
+        radial-gradient(60rem 30rem at 0% -10%, rgba(124, 58, 237, .22), transparent 60%),
+        radial-gradient(50rem 26rem at 100% 0%, rgba(34, 211, 238, .12), transparent 60%);
+
     /* Typographie */
-    --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Helvetica Neue", Arial, sans-serif;
-    --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Helvetica Neue", Arial, sans-serif;
+    --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    --font-display: "Space Grotesk", "Inter", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
     --font-size-base: 1rem;          /* 16 px : taille minimale confortable */
-    --line-height: 1.5;
+    --line-height: 1.55;
 
     /* Espacements, rayons, ombres, mouvements */
     --space-1: .25rem;
@@ -50,15 +65,53 @@
     --space-8: 2rem;
     --space-12: 3rem;
     --space-16: 4rem;
-    --radius-sm: 8px;
-    --radius: 12px;
-    --radius-lg: 18px;               /* tuiles                                    */
-    --radius-xl: 28px;               /* grand bandeau                             */
-    --radius-pill: 980px;            /* boutons en pilule                         */
-    --shadow-hover: 2px 4px 12px rgba(0, 0, 0, .08);
+    --radius-sm: 10px;
+    --radius: 14px;
+    --radius-lg: 20px;               /* tuiles                                  */
+    --radius-xl: 28px;               /* grand bandeau                           */
+    --radius-pill: 999px;            /* boutons en pilule                       */
+    --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .25);
+    --shadow-hover: 0 12px 40px rgba(0, 0, 0, .4), 0 0 0 1px var(--color-line-strong);
+    --gradient-primary: linear-gradient(135deg, var(--color-primary), var(--color-primary-2));
+    --gradient-text: linear-gradient(100deg, #c4b5fd 10%, #67e8f9 90%);
     --ease-out: cubic-bezier(.23, 1, .32, 1);
 
-    --container-width: 70rem;
+    --container-width: 76rem;
+}
+
+/* ---------- Thème clair ---------- */
+:root[data-theme="light"] {
+    color-scheme: light;
+
+    --color-bg: #f5f6fb;
+    --color-surface: #ffffff;
+    --color-surface-raised: #f3f4fa;
+    --color-fill: #e8eaf3;
+    --color-fill-soft: #f1f2f8;
+    --color-line: rgba(21, 23, 42, .09);
+    --color-line-strong: rgba(21, 23, 42, .2);
+    --color-text: #15172a;           /* 17,6:1 sur blanc                        */
+    --color-text-muted: #565b73;     /* 6,6:1 sur blanc                         */
+    --color-header-bg: rgba(255, 255, 255, .78);
+
+    --color-link: #6d28d9;           /* 7,1:1 sur blanc                         */
+    --color-primary-soft: #efe9ff;
+    --color-glow: rgba(124, 58, 237, .22);
+
+    --color-success: #166534;        /* 7,1:1 sur blanc, 6,4:1 sur son fond pâle */
+    --color-success-soft: #e3f6ea;
+    --color-danger: #b91c1c;         /* 6,5:1 sur blanc                         */
+    --color-danger-soft: #fdecec;
+    --color-field-bg: #ffffff;
+    --color-field-border: #8a8fa8;   /* 3,3:1 sur blanc                         */
+    --color-focus: #6d28d9;
+
+    --page-glow:
+        radial-gradient(60rem 30rem at 0% -10%, rgba(124, 58, 237, .12), transparent 60%),
+        radial-gradient(50rem 26rem at 100% 0%, rgba(34, 211, 238, .1), transparent 60%);
+    --shadow: 0 1px 2px rgba(21, 23, 42, .06), 0 8px 24px rgba(21, 23, 42, .06);
+    --shadow-hover: 0 12px 32px rgba(21, 23, 42, .12), 0 0 0 1px var(--color-line-strong);
+    --gradient-text: linear-gradient(100deg, #6d28d9 10%, #0e7490 90%);
 }
 
 *,
@@ -75,31 +128,33 @@ body {
     font-family: var(--font-sans);
     font-size: var(--font-size-base);
     line-height: var(--line-height);
-    letter-spacing: -.011em;
+    letter-spacing: -.006em;
     color: var(--color-text);
     background-color: var(--color-bg);
+    background-image: var(--page-glow);
+    background-repeat: no-repeat;
     -webkit-font-smoothing: antialiased;
 }
 
 ::selection {
-    background-color: #b3d7ff;
-    color: var(--color-text);
+    background-color: rgba(124, 58, 237, .45);
+    color: #fff;
 }
 
-/* Titres : gras, serrés, sans capitales */
+/* Titres : police d'affichage, serrés */
 h1,
 h2,
 h3 {
     margin: 0 0 var(--space-4);
     font-family: var(--font-display);
-    font-weight: 600;
-    line-height: 1.1;
-    letter-spacing: -.022em;
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -.025em;
     color: var(--color-text);
 }
 
 h1 {
-    font-size: clamp(2rem, 1.5rem + 2vw, 3rem);
+    font-size: clamp(2rem, 1.4rem + 2.4vw, 3.25rem);
 }
 
 h2 {
@@ -118,7 +173,7 @@ a {
 
 a:hover {
     text-decoration: underline;
-    text-underline-offset: .15em;
+    text-underline-offset: .18em;
 }
 
 img {
@@ -126,7 +181,7 @@ img {
     height: auto;
 }
 
-/* Focus clavier toujours visible */
+/* Focus clavier toujours visible (cyan en sombre, violet en clair) */
 :focus-visible {
     outline: 2px solid var(--color-focus);
     outline-offset: 3px;

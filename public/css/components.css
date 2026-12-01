@@ -1,11 +1,11 @@
 /* ==========================================================================
-   components.css — Boutons, groupes d'actions, tableaux, messages, badges,
-   cartes de l'accueil, images
+   components.css — Boutons, groupes d'actions, tableaux / cartes, messages,
+   badges, jaquettes, accueil, pages d'erreur
    ========================================================================== */
 
 /* Le header est collé en haut : on garde de la place quand on saute à une ancre */
 html {
-    scroll-padding-top: 4.5rem;
+    scroll-padding-top: 5rem;
 }
 
 /* ---------- Boutons : pilules ---------- */
@@ -20,16 +20,15 @@ html {
     border-radius: var(--radius-pill);
     font: inherit;
     font-size: .9375rem;
-    font-weight: 500;
+    font-weight: 600;
     line-height: 1.2;
-    letter-spacing: -.01em;
     text-align: center;
     text-decoration: none;
     cursor: pointer;
     transition:
         background-color .2s ease,
-        color .2s ease,
         border-color .2s ease,
+        box-shadow .25s ease,
         transform .16s var(--ease-out);
 }
 
@@ -42,35 +41,39 @@ html {
     transform: scale(.97);
 }
 
-/* Action principale : bleu plein */
+/* Action principale : dégradé violet, halo au survol */
 .btn--primary {
-    background-color: var(--color-primary);
+    background: var(--gradient-primary);
     color: #fff;
+    box-shadow: 0 6px 20px var(--color-glow);
 }
 
 .btn--primary:hover {
-    background-color: var(--color-primary-hover);
     color: #fff;
+    box-shadow: 0 10px 30px var(--color-glow), 0 0 0 1px rgba(255, 255, 255, .18) inset;
+    transform: translateY(-1px);
 }
 
-/* Action secondaire : gris clair, texte sombre */
+/* Action secondaire : surface bordée */
 .btn--secondary {
-    background-color: var(--color-fill);
+    border-color: var(--color-line-strong);
+    background-color: var(--color-fill-soft);
     color: var(--color-text);
 }
 
 .btn--secondary:hover {
-    background-color: #dcdce1;
+    border-color: var(--color-link);
+    background-color: var(--color-fill);
     color: var(--color-text);
 }
 
 .btn--danger {
-    background-color: var(--color-danger);
+    background-color: var(--color-danger-solid);
     color: #fff;
 }
 
 .btn--danger:hover {
-    background-color: var(--color-danger-hover);
+    background-color: var(--color-danger-solid-hover);
     color: #fff;
 }
 
@@ -90,17 +93,18 @@ html {
 }
 
 .actions--table {
-    gap: 0 var(--space-1);
+    gap: var(--space-1) var(--space-2);
     margin: 0;
 }
 
-/* Dans les listes, les actions secondaires deviennent des liens bleus « › » */
+/* Dans les listes, les actions secondaires deviennent des liens « › » */
 .actions--table .btn--secondary {
     min-height: 2.25rem;
     padding-inline: var(--space-3);
+    border-color: transparent;
     background: transparent;
     color: var(--color-link);
-    font-weight: 400;
+    font-weight: 500;
 }
 
 .actions--table .btn--secondary::after {
@@ -111,6 +115,7 @@ html {
 }
 
 .actions--table .btn--secondary:hover {
+    border-color: transparent;
     background-color: var(--color-primary-soft);
     color: var(--color-link);
 }
@@ -120,12 +125,14 @@ html {
     margin: 0;
 }
 
-/* ---------- Tableaux : tuile blanche, filets fins ---------- */
+/* ---------- Tableaux : tuile bordée de lumière ---------- */
 .table-responsive {
     position: relative;              /* contient aussi les textes masqués (position: absolute) */
     overflow-x: auto;                /* défilement horizontal sur petit écran */
-    background: var(--color-surface);
+    border: 1px solid var(--color-line);
     border-radius: var(--radius-lg);
+    background: var(--color-surface);
+    box-shadow: var(--shadow);
 }
 
 .table {
@@ -160,10 +167,12 @@ html {
 
 .table thead th {
     padding-block: var(--space-4) var(--space-3);
+    background-color: var(--color-surface-raised);
     color: var(--color-text-muted);
     font-size: .75rem;
     font-weight: 600;
-    letter-spacing: 0;
+    letter-spacing: .06em;
+    text-transform: uppercase;
     white-space: nowrap;
 }
 
@@ -181,7 +190,7 @@ html {
 
 @media (hover: hover) and (pointer: fine) {
     .table tbody tr:hover {
-        background-color: #fafafc;
+        background-color: var(--color-surface-raised);
     }
 }
 
@@ -198,6 +207,13 @@ html {
     color: var(--color-link);
 }
 
+/* Liens au milieu d'un texte (fiches) : soulignés, pour ne pas reposer que sur la couleur */
+.table--detail td a:not(.btn),
+.table--detail td a:not(.btn):hover {
+    text-decoration: underline;
+    text-underline-offset: .18em;
+}
+
 .table__empty {
     text-align: center !important;
     color: var(--color-text-muted);
@@ -206,10 +222,12 @@ html {
 /* Tableau de détail (clé / valeur) : fiche technique */
 .table--detail {
     max-width: 48rem;
+    border: 1px solid var(--color-line);
     border-collapse: separate;
     border-spacing: 0;
-    background: var(--color-surface);
     border-radius: var(--radius-lg);
+    background: var(--color-surface);
+    box-shadow: var(--shadow);
 }
 
 .table--detail th,
@@ -220,7 +238,7 @@ html {
 .table--detail th {
     width: 14rem;
     color: var(--color-text-muted);
-    font-weight: 400;
+    font-weight: 500;
     vertical-align: top;
 }
 
@@ -262,8 +280,8 @@ html {
 /* ---------- Listes responsives (tableaux .table--cards) ----------
    - Grand écran (≥ 75em / 1200 px) : tableau classique.
    - PC portable (64em → 75em)       : tableau resserré pour tenir sans défilement.
-   - Tablette / téléphone (< 64em)    : chaque ligne devient une tuile blanche.
-     2 colonnes de tuiles sur tablette, 1 sur téléphone. Chaque valeur est
+   - Tablette / téléphone (< 64em)    : chaque ligne devient une carte de jeu.
+     2 colonnes de cartes sur tablette, 1 sur téléphone. Chaque valeur est
      précédée de son libellé (data-label). */
 @media (min-width: 64em) and (max-width: 74.99em) {
     .table--cards th,
@@ -285,8 +303,10 @@ html {
 @media (max-width: 63.99em) {
     .table-responsive--cards {
         overflow: visible;
-        background: none;
+        border: 0;
         border-radius: 0;
+        background: none;
+        box-shadow: none;
     }
 
     .table--cards,
@@ -317,8 +337,11 @@ html {
         align-content: start;
         column-gap: var(--space-4);
         padding: var(--space-6);
-        background: var(--color-surface);
+        border: 1px solid var(--color-line);
         border-radius: var(--radius-lg);
+        background: var(--color-surface);
+        box-shadow: var(--shadow);
+        transition: transform .3s var(--ease-out), box-shadow .3s ease;
     }
 
     .table--cards tbody tr:hover {
@@ -351,7 +374,7 @@ html {
         font-size: .875rem;
     }
 
-    /* Haut de tuile : image (jeux) + titre */
+    /* Haut de carte : jaquette (jeux) + titre */
     .table--cards td.cell-media {
         grid-column: 1;
         display: block;
@@ -362,16 +385,17 @@ html {
         display: block;
         align-self: center;
         padding: 0 0 var(--space-4);
-        font-size: 1.1875rem;
+        font-family: var(--font-display);
+        font-size: 1.25rem;
         letter-spacing: -.02em;
-        line-height: 1.25;
+        line-height: 1.2;
     }
 
     .table--cards td.cell-media + td.cell-title {
         grid-column: 2;
     }
 
-    /* Bas de tuile : actions */
+    /* Bas de carte : actions */
     .table--cards td.cell-actions {
         display: block;
         margin-top: var(--space-3);
@@ -390,13 +414,21 @@ html {
     }
 }
 
-/* ---------- Messages flash : tuile avec pastille d'icône ---------- */
+@media (max-width: 63.99em) and (hover: hover) and (pointer: fine) {
+    .table--cards tbody tr:hover {
+        box-shadow: var(--shadow-hover);
+        transform: translateY(-2px);
+    }
+}
+
+/* ---------- Messages flash ---------- */
 .flash {
     display: flex;
     align-items: center;
     gap: var(--space-3);
     padding: var(--space-4) var(--space-6);
     margin-bottom: var(--space-6);
+    border: 1px solid var(--color-line);
     border-radius: var(--radius);
     background-color: var(--color-surface);
     color: var(--color-text);
@@ -410,23 +442,30 @@ html {
     width: 1.5rem;
     height: 1.5rem;
     border-radius: 50%;
-    color: #fff;
     font-size: .8125rem;
     font-weight: 700;
+}
+
+.flash--success {
+    border-color: var(--color-success);
+    background-color: var(--color-success-soft);
 }
 
 .flash--success::before {
     content: "✓";
     background-color: var(--color-success);
+    color: var(--color-bg);
 }
 
 .flash--error {
+    border-color: var(--color-danger);
     background-color: var(--color-danger-soft);
 }
 
 .flash--error::before {
     content: "!";
     background-color: var(--color-danger);
+    color: var(--color-bg);
 }
 
 /* ---------- Badges : pilules teintées ---------- */
@@ -446,28 +485,17 @@ html {
 }
 
 .badge--muted {
-    background-color: var(--color-fill-soft);
-    color: #636366;
+    background-color: var(--color-fill);
+    color: var(--color-text-muted);
 }
 
 /* ---------- Images des jeux ---------- */
 .thumb {
     display: block;
     width: 3.5rem;
-    height: 3.5rem;
+    height: 4.5rem;                  /* format jaquette (portrait) */
     object-fit: cover;
     border-radius: var(--radius-sm);
-}
-
-.thumb--empty {
-    display: grid;
-    place-items: center;
-    padding: var(--space-1);
-    background-color: var(--color-fill-soft);
-    color: var(--color-text-muted);
-    font-size: .625rem;
-    line-height: 1.2;
-    text-align: center;
 }
 
 .detail {
@@ -483,9 +511,53 @@ html {
 
 .detail__image {
     width: 100%;
-    max-width: 18rem;
+    max-width: 16rem;
     border-radius: var(--radius-lg);
+    box-shadow: var(--shadow), 0 20px 60px var(--color-glow);
 }
+
+/* ---------- Jaquette générée (jeu sans image) ----------
+   Dégradé choisi selon le genre (8 teintes) + initiales du titre.
+   Le texte reste lisible : initiales blanches sur fond foncé (contraste ≥ 4,5:1). */
+.jaquette {
+    position: relative;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    color: #fff;
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -.02em;
+    text-transform: uppercase;
+    background: linear-gradient(150deg, var(--jaquette-1), var(--jaquette-2));
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14);
+}
+
+/* Reflet décoratif */
+.jaquette::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(120% 60% at 0% 0%, rgba(255, 255, 255, .28), transparent 55%);
+}
+
+.jaquette.thumb {
+    font-size: 1.125rem;
+}
+
+.jaquette.detail__image {
+    aspect-ratio: 3 / 4;
+    font-size: 4rem;
+}
+
+.jaquette--teinte-0 { --jaquette-1: #6d28d9; --jaquette-2: #1e1b4b; }
+.jaquette--teinte-1 { --jaquette-1: #0e7490; --jaquette-2: #082f49; }
+.jaquette--teinte-2 { --jaquette-1: #be185d; --jaquette-2: #4a044e; }
+.jaquette--teinte-3 { --jaquette-1: #b45309; --jaquette-2: #431407; }
+.jaquette--teinte-4 { --jaquette-1: #15803d; --jaquette-2: #052e16; }
+.jaquette--teinte-5 { --jaquette-1: #1d4ed8; --jaquette-2: #172554; }
+.jaquette--teinte-6 { --jaquette-1: #b91c1c; --jaquette-2: #450a0a; }
+.jaquette--teinte-7 { --jaquette-1: #4338ca; --jaquette-2: #0f172a; }
 
 /* ---------- Liens externes ---------- */
 .link-external::after {
@@ -493,31 +565,69 @@ html {
 }
 
 /* ---------- Accueil ---------- */
-/* Grand titre centré, comme une page produit */
+/* Bandeau : titre en dégradé, accroche */
 .hero {
+    position: relative;
     margin-bottom: var(--space-12);
-    padding-block: var(--space-12) var(--space-4);
-    text-align: center;
+    padding: var(--space-16) var(--space-8);
+    overflow: hidden;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-xl);
+    background:
+        radial-gradient(40rem 20rem at 85% 120%, rgba(34, 211, 238, .18), transparent 60%),
+        radial-gradient(40rem 22rem at 10% -20%, rgba(124, 58, 237, .3), transparent 60%),
+        var(--color-surface);
+    box-shadow: var(--shadow);
+}
+
+.hero__eyebrow {
+    display: inline-block;
+    margin-bottom: var(--space-4);
+    padding: var(--space-1) var(--space-3);
+    border: 1px solid var(--color-line-strong);
+    border-radius: var(--radius-pill);
+    color: var(--color-text-muted);
+    font-size: .8125rem;
+    font-weight: 600;
+    letter-spacing: .06em;
+    text-transform: uppercase;
 }
 
 .hero h1 {
-    max-width: 16ch;
-    margin: 0 auto var(--space-4);
-    font-size: clamp(2.5rem, 1.6rem + 4vw, 4.5rem);
-    font-weight: 700;
-    line-height: 1.05;
-    letter-spacing: -.03em;
+    max-width: 18ch;
+    margin: 0 0 var(--space-4);
+    font-size: clamp(2.5rem, 1.5rem + 4vw, 4.75rem);
+    line-height: 1.02;
+    letter-spacing: -.035em;
+}
+
+/* Mot mis en avant dans le titre */
+.hero__accent {
+    background: var(--gradient-text);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
 }
 
 .hero p {
-    max-width: 34rem;
-    margin: 0 auto;
+    max-width: 36rem;
+    margin: 0 0 var(--space-8);
     color: var(--color-text-muted);
-    font-size: clamp(1.125rem, 1rem + .6vw, 1.5rem);
-    line-height: 1.35;
-    letter-spacing: -.015em;
+    font-size: clamp(1.0625rem, 1rem + .4vw, 1.25rem);
+    line-height: 1.5;
 }
 
+.hero .actions {
+    margin-top: 0;
+}
+
+@media (max-width: 35.99em) {
+    .hero {
+        padding: var(--space-12) var(--space-6);
+    }
+}
+
+/* Tuiles des rubriques (« bento ») : gros chiffre en dégradé */
 .card-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
@@ -527,29 +637,38 @@ html {
     list-style: none;
 }
 
-/* Rubriques : tuiles blanches centrées, gros chiffre */
 .card {
+    position: relative;
     display: flex;
     flex-direction: column;
-    align-items: center;
     padding: var(--space-8) var(--space-6);
-    background: var(--color-surface);
+    overflow: hidden;
+    border: 1px solid var(--color-line);
     border-radius: var(--radius-lg);
-    text-align: center;
+    background: var(--color-surface);
+    box-shadow: var(--shadow);
     transition: box-shadow .3s ease, transform .3s var(--ease-out);
+}
+
+/* Liseré lumineux en haut de la tuile */
+.card::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 3px;
+    background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
 }
 
 @media (hover: hover) and (pointer: fine) {
     .card:hover {
         box-shadow: var(--shadow-hover);
-        transform: scale(1.01);
+        transform: translateY(-3px);
     }
 }
 
 .card__title {
     margin-bottom: var(--space-2);
-    font-size: 1.3125rem;
-    letter-spacing: -.02em;
+    font-size: 1.25rem;
 }
 
 .card__count {
@@ -562,18 +681,20 @@ html {
 .card__count strong {
     display: block;
     margin-bottom: var(--space-1);
-    color: var(--color-text);
     font-family: var(--font-display);
     font-size: 4.5rem;
-    font-weight: 600;
+    font-weight: 700;
     line-height: 1;
     letter-spacing: -.04em;
+    background: var(--gradient-text);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
 }
 
 .card__actions {
     display: flex;
     flex-wrap: wrap;
-    justify-content: center;
     gap: var(--space-2);
 }
 
@@ -584,17 +705,25 @@ html {
 
 .error-page__code {
     margin: 0;
-    font-size: 6rem;
+    font-family: var(--font-display);
+    font-size: clamp(5rem, 3rem + 8vw, 9rem);
     font-weight: 700;
     line-height: 1;
-    letter-spacing: -.04em;
-    color: var(--color-text);
+    letter-spacing: -.05em;
+    background: var(--gradient-text);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
 }
 
 /* ---------- Nombre porte-bonheur (exercice TP1) ---------- */
 .lucky-number strong {
+    font-family: var(--font-display);
     font-size: 6rem;
     font-weight: 700;
     letter-spacing: -.04em;
-    color: var(--color-primary);
+    background: var(--gradient-text);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
 }
