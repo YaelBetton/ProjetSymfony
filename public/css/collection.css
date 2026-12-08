@@ -75,6 +75,7 @@
     color: var(--color-text-muted);
     font-size: .8125rem;
     font-weight: 400;
+    letter-spacing: normal; /* sinon hérite de l'espacement négatif d'un titre h1 (illisible en petit) */
 }
 
 /* ---------- Section collection ---------- */
