@@ -118,54 +118,51 @@ class AppFixtures extends Fixture
             $developpeurs[$key] = $developpeur;
         }
 
-        // ----- Jeux vidéo : [titre, développeur, éditeur, genre, date de sortie, prix, description] -----
+        // ----- Jeux vidéo (30, minimum demandé au TP3) :
+        // [titre, développeur, éditeur, genre, date de sortie, prix, description, jaquette dans public/images/jeux] -----
         $jeuxData = [
             // ACTION
-            ['The Last of Us Part II', 'naughtydog', 'sony', 'action', '2020-06-19', '59.99', 'Ellie traverse une Amérique post-apocalyptique en quête de vengeance.'],
-            ['Astro Bot', 'asobi', 'sony', 'action', '2024-09-06', '79.99', 'Jeu de plateforme où le petit robot Astro part sauver son équipage.'],
-            ['Super Mario Bros. Wonder', 'nintendoepd', 'nintendo', 'action', '2023-10-20', '59.99', 'Plateforme 2D où les fleurs prodiges transforment les niveaux.'],
-            ['Street Fighter 6', 'capcom', 'capcom', 'action', '2023-06-02', '59.99', 'Jeu de combat en un contre un.'],
+            ['The Last of Us Part II', 'naughtydog', 'sony', 'action', '2020-06-19', '59.99', 'Ellie traverse une Amérique post-apocalyptique en quête de vengeance.', 'the-last-of-us-part-ii.jpg'],
+            ['Astro Bot', 'asobi', 'sony', 'action', '2024-09-06', '79.99', 'Jeu de plateforme où le petit robot Astro part sauver son équipage.', 'astro-bot.jpg'],
+            ['Super Mario Bros. Wonder', 'nintendoepd', 'nintendo', 'action', '2023-10-20', '59.99', 'Plateforme 2D où les fleurs prodiges transforment les niveaux.', 'super-mario-bros-wonder.jpg'],
+            ['Street Fighter 6', 'capcom', 'capcom', 'action', '2023-06-02', '59.99', 'Jeu de combat en un contre un.', 'street-fighter-6.jpg'],
             // AVENTURE
-            ['The Legend of Zelda: Tears of the Kingdom', 'nintendoepd', 'nintendo', 'aventure', '2023-05-12', '69.99', 'Link explore Hyrule, ses îles célestes et ses profondeurs.'],
-            ['Detroit: Become Human', 'quantic', 'sony', 'aventure', '2018-05-25', '19.99', "Aventure narrative où l'on suit trois androïdes à Detroit."],
-            ['Life is Strange', 'dontnod', 'square', 'aventure', '2015-01-30', '19.99', "Max découvre qu'elle peut remonter le temps."],
+            ['The Legend of Zelda: Tears of the Kingdom', 'nintendoepd', 'nintendo', 'aventure', '2023-05-12', '69.99', 'Link explore Hyrule, ses îles célestes et ses profondeurs.', 'zelda-tears-of-the-kingdom.jpg'],
+            ['Detroit: Become Human', 'quantic', 'sony', 'aventure', '2018-05-25', '19.99', "Aventure narrative où l'on suit trois androïdes à Detroit.", 'detroit-become-human.jpg'],
+            ['Life is Strange', 'dontnod', 'square', 'aventure', '2015-01-30', '19.99', "Max découvre qu'elle peut remonter le temps.", 'life-is-strange.jpg'],
             // ACTION_AVENTURE
-            ['God of War Ragnarök', 'santamonica', 'sony', 'action_aventure', '2022-11-09', '69.99', 'Kratos et Atreus face au Ragnarök dans la mythologie nordique.'],
-            ["Marvel's Spider-Man 2", 'insomniac', 'sony', 'action_aventure', '2023-10-20', '79.99', 'Peter Parker et Miles Morales protègent New York.'],
-            ['A Plague Tale: Requiem', 'asobo', 'focus', 'action_aventure', '2022-10-18', '59.99', "Amicia et Hugo fuient la peste et l'Inquisition (infiltration)."],
-            ['Death Stranding', 'kojima', 'sony', 'action_aventure', '2019-11-08', '69.99', 'Sam Porter Bridges reconnecte une Amérique dévastée.'],
-            ["Assassin's Creed Mirage", 'ubibordeaux', 'ubisoft', 'action_aventure', '2023-10-05', '49.99', 'Basim devient assassin dans la Bagdad du IXe siècle.'],
-            ['Resident Evil 4', 'capcom', 'capcom', 'action_aventure', '2023-03-24', '59.99', 'Remake du survival horror : Leon S. Kennedy en Espagne.'],
-            ['Grand Theft Auto V', 'rockstarnorth', 'rockstar', 'action_aventure', '2013-09-17', '29.99', 'Trois criminels dans la ville de Los Santos.'],
+            ['God of War Ragnarök', 'santamonica', 'sony', 'action_aventure', '2022-11-09', '69.99', 'Kratos et Atreus face au Ragnarök dans la mythologie nordique.', 'god-of-war-ragnarok.jpg'],
+            ["Marvel's Spider-Man 2", 'insomniac', 'sony', 'action_aventure', '2023-10-20', '79.99', 'Peter Parker et Miles Morales protègent New York.', 'spider-man-2.jpg'],
+            ['A Plague Tale: Requiem', 'asobo', 'focus', 'action_aventure', '2022-10-18', '59.99', "Amicia et Hugo fuient la peste et l'Inquisition (infiltration).", 'a-plague-tale-requiem.jpg'],
+            ['Death Stranding', 'kojima', 'sony', 'action_aventure', '2019-11-08', '69.99', 'Sam Porter Bridges reconnecte une Amérique dévastée.', 'death-stranding.jpg'],
+            ["Assassin's Creed Mirage", 'ubibordeaux', 'ubisoft', 'action_aventure', '2023-10-05', '49.99', 'Basim devient assassin dans la Bagdad du IXe siècle.', 'assassins-creed-mirage.jpg'],
+            ['Resident Evil 4', 'capcom', 'capcom', 'action_aventure', '2023-03-24', '59.99', 'Remake du survival horror : Leon S. Kennedy en Espagne.', 'resident-evil-4.jpg'],
+            ['Grand Theft Auto V', 'rockstarnorth', 'rockstar', 'action_aventure', '2013-09-17', '29.99', 'Trois criminels dans la ville de Los Santos.', 'grand-theft-auto-v.jpg'],
             // RPG
-            ['The Witcher 3: Wild Hunt', 'cdpred', 'cdprojekt', 'rpg', '2015-05-19', '29.99', 'Geralt de Riv part à la recherche de Ciri.'],
-            ['Cyberpunk 2077', 'cdpred', 'cdprojekt', 'rpg', '2020-12-10', '39.99', 'RPG en monde ouvert dans la mégalopole de Night City.'],
-            ['Elden Ring', 'fromsoftware', 'bandai', 'rpg', '2022-02-25', '59.99', "Action-RPG exigeant dans l'Entre-terre."],
-            ['Final Fantasy XVI', 'square', 'square', 'rpg', '2023-06-22', '79.99', 'Clive Rosfield dans le monde de Valisthéa.'],
-            ['Persona 5 Royal', 'atlus', 'sega', 'rpg', '2020-03-31', '59.99', 'Des lycéens voleurs de cœurs à Tokyo.'],
+            ['The Witcher 3: Wild Hunt', 'cdpred', 'cdprojekt', 'rpg', '2015-05-19', '29.99', 'Geralt de Riv part à la recherche de Ciri.', 'the-witcher-3.jpg'],
+            ['Cyberpunk 2077', 'cdpred', 'cdprojekt', 'rpg', '2020-12-10', '39.99', 'RPG en monde ouvert dans la mégalopole de Night City.', 'cyberpunk-2077.jpg'],
+            ['Elden Ring', 'fromsoftware', 'bandai', 'rpg', '2022-02-25', '59.99', "Action-RPG exigeant dans l'Entre-terre.", 'elden-ring.jpg'],
+            ['Final Fantasy XVI', 'square', 'square', 'rpg', '2023-06-22', '79.99', 'Clive Rosfield dans le monde de Valisthéa.', 'final-fantasy-xvi.jpg'],
+            ['Persona 5 Royal', 'atlus', 'sega', 'rpg', '2020-03-31', '59.99', 'Des lycéens voleurs de cœurs à Tokyo.', 'persona-5-royal.jpg'],
             // STRATEGIE
-            ['Anno 1800', 'ubimainz', 'ubisoft', 'strategie', '2019-04-16', '59.99', 'Construction de villes et commerce pendant la révolution industrielle.'],
-            ["Sid Meier's Civilization VI", 'firaxis', '2k', 'strategie', '2016-10-21', '59.99', 'Stratégie au tour par tour : bâtir une civilisation à travers les âges.'],
-            ['Total War: Warhammer III', 'ca', 'sega', 'strategie', '2022-02-17', '59.99', "Stratégie en temps réel et au tour par tour dans l'univers Warhammer."],
+            ["Sid Meier's Civilization VI", 'firaxis', '2k', 'strategie', '2016-10-21', '59.99', 'Stratégie au tour par tour : bâtir une civilisation à travers les âges.', 'civilization-vi.jpg'],
             // SIMULATION
-            ['Microsoft Flight Simulator', 'asobo', 'microsoft', 'simulation', '2020-08-18', '69.99', 'Simulation de vol sur la planète entière.'],
-            ['Animal Crossing: New Horizons', 'nintendoepd', 'nintendo', 'simulation', '2020-03-20', '59.99', 'Simulation de vie sur une île déserte à aménager.'],
-            ['Les Sims 4', 'maxis', 'ea', 'simulation', '2014-09-04', '39.99', 'Simulation de vie : créer des Sims et gérer leur quotidien.'],
+            ['Microsoft Flight Simulator', 'asobo', 'microsoft', 'simulation', '2020-08-18', '69.99', 'Simulation de vol sur la planète entière.', 'microsoft-flight-simulator.jpg'],
+            ['Animal Crossing: New Horizons', 'nintendoepd', 'nintendo', 'simulation', '2020-03-20', '59.99', 'Simulation de vie sur une île déserte à aménager.', 'animal-crossing-new-horizons.jpg'],
+            ['Les Sims 4', 'maxis', 'ea', 'simulation', '2014-09-04', '39.99', 'Simulation de vie : créer des Sims et gérer leur quotidien.', 'les-sims-4.jpg'],
             // SPORT
-            ['EA Sports FC 25', 'eavancouver', 'ea', 'sport', '2024-09-27', '79.99', 'Simulation de football.'],
-            ['NBA 2K25', 'visualconcepts', '2k', 'sport', '2024-09-06', '69.99', 'Simulation de basket-ball NBA.'],
-            ['Mario Tennis Aces', 'camelot', 'nintendo', 'sport', '2018-06-22', '59.99', "Tennis arcade avec les personnages de l'univers Mario."],
+            ['EA Sports FC 25', 'eavancouver', 'ea', 'sport', '2024-09-27', '79.99', 'Simulation de football.', 'ea-sports-fc-25.jpg'],
+            ['NBA 2K25', 'visualconcepts', '2k', 'sport', '2024-09-06', '69.99', 'Simulation de basket-ball NBA.', 'nba-2k25.jpg'],
+            ['Mario Tennis Aces', 'camelot', 'nintendo', 'sport', '2018-06-22', '59.99', "Tennis arcade avec les personnages de l'univers Mario.", 'mario-tennis-aces.jpg'],
             // COURSE
-            ['Gran Turismo 7', 'polyphony', 'sony', 'course', '2022-03-04', '69.99', 'Simulation de course automobile.'],
-            ['Mario Kart 8 Deluxe', 'nintendoepd', 'nintendo', 'course', '2017-04-28', '59.99', 'Course de karts avec Mario et ses amis.'],
-            ['Forza Horizon 5', 'playground', 'microsoft', 'course', '2021-11-09', '69.99', 'Course en monde ouvert au Mexique.'],
+            ['Gran Turismo 7', 'polyphony', 'sony', 'course', '2022-03-04', '69.99', 'Simulation de course automobile.', 'gran-turismo-7.jpg'],
+            ['Mario Kart 8 Deluxe', 'nintendoepd', 'nintendo', 'course', '2017-04-28', '59.99', 'Course de karts avec Mario et ses amis.', 'mario-kart-8-deluxe.jpg'],
+            ['Forza Horizon 5', 'playground', 'microsoft', 'course', '2021-11-09', '69.99', 'Course en monde ouvert au Mexique.', 'forza-horizon-5.jpg'],
             // REFLEXION
-            ['Portal 2', 'valve', 'valve', 'reflexion', '2011-04-19', '9.99', 'Énigmes à résoudre avec un pistolet à portails.'],
-            ['Captain Toad: Treasure Tracker', 'nintendoepd', 'nintendo', 'reflexion', '2015-01-02', '39.99', 'Casse-têtes en dioramas avec Captain Toad.'],
-            ['The Talos Principle 2', 'croteam', 'devolver', 'reflexion', '2023-11-02', '29.99', 'Puzzles à la première personne et réflexion philosophique.'],
+            ['Portal 2', 'valve', 'valve', 'reflexion', '2011-04-19', '9.99', 'Énigmes à résoudre avec un pistolet à portails.', 'portal-2.jpg'],
         ];
 
-        foreach ($jeuxData as [$titre, $devKey, $editeurKey, $genreKey, $date, $prix, $description]) {
+        foreach ($jeuxData as [$titre, $devKey, $editeurKey, $genreKey, $date, $prix, $description, $jaquette]) {
             $jeu = new JeuVideo();
             $jeu->setTitre($titre);
             $jeu->setDeveloppeur($developpeurs[$devKey]);
@@ -174,6 +171,8 @@ class AppFixtures extends Fixture
             $jeu->setDateSortie(new \DateTime($date));
             $jeu->setPrix($prix);
             $jeu->setDescription($description);
+            // Jaquette officielle fournie avec le projet (versionnée dans public/images/jeux)
+            $jeu->setImageUrl('images/jeux/'.$jaquette);
             $manager->persist($jeu);
         }
 

@@ -65,14 +65,13 @@ class CollectionFixtures extends Fixture implements OrderedFixtureInterface, Fix
                 ['Super Mario Bros. Wonder', StatutJeuEnum::TERMINE, '49.99', '2023-10-20', null],
                 ['The Legend of Zelda: Tears of the Kingdom', StatutJeuEnum::EN_COURS, '59.99', '2023-05-12', null],
                 ['Les Sims 4', StatutJeuEnum::PRETE, null, '2019-08-03', 'Prêté à ma sœur.'],
-                ['Captain Toad: Treasure Tracker', StatutJeuEnum::TERMINE, '29.99', '2018-07-13', null],
+                ['Mario Tennis Aces', StatutJeuEnum::TERMINE, '29.99', '2018-07-13', null],
             ]],
             ['Inès', 'Benali', 'inesb', 'ines.benali@exemple.fr', '2001-11-23', [
                 ['Persona 5 Royal', StatutJeuEnum::PLATINE, '39.99', '2020-04-02', '120 heures, aucun regret.'],
                 ['Life is Strange', StatutJeuEnum::TERMINE, '9.99', '2017-02-14', null],
                 ['Detroit: Become Human', StatutJeuEnum::TERMINE, '19.99', '2019-05-25', 'Fin « tout le monde survit » obtenue.'],
                 ['Portal 2', StatutJeuEnum::POSSEDE, '4.99', '2020-06-30', null],
-                ['The Talos Principle 2', StatutJeuEnum::EN_COURS, '29.99', '2023-11-10', null],
                 ['A Plague Tale: Requiem', StatutJeuEnum::TERMINE, '39.99', '2023-01-05', null],
                 ['Astro Bot', StatutJeuEnum::SOUHAITE, null, null, null],
                 ['Marvel\'s Spider-Man 2', StatutJeuEnum::POSSEDE, '69.99', '2023-10-20', null],
@@ -88,7 +87,7 @@ class CollectionFixtures extends Fixture implements OrderedFixtureInterface, Fix
             ['Chloé', 'Martin', 'chloe.m', 'chloe.martin@exemple.fr', '2004-09-18', [
                 ['Resident Evil 4', StatutJeuEnum::EN_COURS, '39.99', '2024-10-31', 'Pour Halloween.'],
                 ['Microsoft Flight Simulator', StatutJeuEnum::SOUHAITE, null, null, null],
-                ['Anno 1800', StatutJeuEnum::POSSEDE, '14.99', '2023-03-18', null],
+                ['Les Sims 4', StatutJeuEnum::POSSEDE, '14.99', '2023-03-18', null],
             ]],
             // Aucun jeu dans sa collection (cas demandé par le sujet)
             ['Hugo', 'Lefèvre', 'hugo_lf', 'hugo.lefevre@exemple.fr', '1979-05-30', []],
